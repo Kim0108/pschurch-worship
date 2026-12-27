@@ -60,7 +60,7 @@ const PAGES=[
  <iframe src="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" title="歌譜搜尋系統" style="width:100%;height:680px;border:0;border-radius:10px" loading="lazy"></iframe>
  <p class="note">若搜尋區未載入，請<a href="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" target="_blank" rel="noopener">點此開啟歌譜搜尋系統</a>。</p></div>
  <div class="card"><h2>快速入口</h2><div class="grid">
- ${["歌譜","鼓譜","培訓講義","器材清單","敬拜流程表","歷年紀錄","建議與討論"].map(x=>`<div class="tile"><b>${x}</b><span>點上方選單前往</span></div>`).join("")}
+ ${[["歌譜","songs","搜尋與資料夾"],["鼓譜","drums","鼓譜與 Drum Cover"],["培訓講義","training","講義與操作指引"],["器材與流程","gear","器材清單與流程表"],["主日與服事紀錄","records","歷年服事與影片"],["建議與討論","board","留言板"]].map(([x,id,d])=>`<a class="tile" href="#" data-page="${id}"><b>${x}</b><span>${d}</span></a>`).join("")}
  </div></div>`},
 {id:"songs",label:"歌譜",html:`
  <div class="card"><h2>歌譜快搜</h2>
@@ -116,11 +116,14 @@ const PAGES=[
  <div id="msgs"></div></div>`}
 ];
 const nav=document.getElementById("nav"),main=document.getElementById("main");
+function goPage(id){
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));
+ document.getElementById("s-"+id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});
+}
 PAGES.forEach((p,i)=>{
  const b=document.createElement("button");b.textContent=p.label;if(i===0)b.className="active";
- b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
- document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));
- document.getElementById("s-"+p.id).classList.add("active");window.scrollTo({top:0});};
+ b.dataset.page=p.id;b.onclick=()=>goPage(p.id);
  nav.appendChild(b);
  const s=document.createElement("section");s.id="s-"+p.id;if(i===0)s.className="active";s.innerHTML=p.html;main.appendChild(s);
 });
@@ -157,6 +160,7 @@ document.getElementById("send").onclick=async()=>{
   document.getElementById("text").value="";renderMsgs();
  }
 };
+document.querySelectorAll("[data-page]").forEach(el=>{if(el.tagName==="A")el.onclick=e=>{e.preventDefault();goPage(el.dataset.page);};});
 renderMsgs();
 </script>
 </body>
