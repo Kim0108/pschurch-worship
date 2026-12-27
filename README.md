@@ -1,6 +1,6 @@
-# PS Church 敬拜團資源中心
+# PS Church 敬拜團資源中心（GitHub 移植原型）
 
-由 Google Sites（sites.google.com/view/pschurchgo）移植的靜態網站原型，單一 `index.html` 可開啟。
+由 Google Sites（sites.google.com/view/pschurchgo）移植的靜態網站原型，單一 `index.html` 即可開啟。
 
 ## 現況（2026-12-27 盤點）
 - 原站共 11 頁、5 大分類，需登入 Google 帳號才可讀（非公開站）。

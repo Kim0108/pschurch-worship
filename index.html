@@ -40,13 +40,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
 const PAGES=[
 {id:"home",label:"首頁",html:`
  <div class="card"><h2>歌譜快搜</h2>
- <p class="note">原站嵌入的歌譜搜尋已載入 1,672 筆資料。移植版將改為前端索引搜尋，索引由 Drive 歌譜資料夾自動產生。</p>
- <input id="q" placeholder="輸入歌名搜尋（原型示範）">
- <div id="results" class="note">輸入關鍵字開始搜尋。</div></div>
+ <iframe src="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" title="歌譜搜尋系統" style="width:100%;height:680px;border:0;border-radius:10px" loading="lazy"></iframe>
+ <p class="note">若搜尋區未載入，請<a href="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" target="_blank" rel="noopener">點此開啟歌譜搜尋系統</a>。</p></div>
  <div class="card"><h2>快速入口</h2><div class="grid">
  ${["歌譜","鼓譜","培訓講義","器材清單","敬拜流程表","歷年紀錄","建議與討論"].map(x=>`<div class="tile"><b>${x}</b><span>點上方選單前往</span></div>`).join("")}
  </div></div>`},
 {id:"songs",label:"歌譜",html:`
+ <div class="card"><h2>歌譜快搜</h2>
+ <iframe src="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" title="歌譜搜尋系統" style="width:100%;height:680px;border:0;border-radius:10px" loading="lazy"></iframe></div>
  <div class="card"><h2>歌譜資料夾</h2><p class="note">共 18 個 Drive 資料夾。原型先列名稱與數量，資料夾連結待盤點補齊後填入。</p>
  <div class="grid">${[["讚美之泉單曲","約35"],["讚美之泉專輯","4"],["灰皮書","約97 PDF"],["約書亞樂團","40"],["新歌頌揚","13"],["JLSS","22"],["新心音樂","20"],["泥土音樂","10"],["KUA敬拜中心","20"],["火把音樂","2"],["The Hope","16"],["以斯拉","7"],["生命河","7"],["真道教會","3"],["我心旋律","4"],["小羊詩歌","10"],["天韻","6"],["其他","約65"]].map(([n,c])=>`<div class="tile"><b>${n}</b><span>${c} 份</span></div>`).join("")}</div></div>
  <div class="card"><h2>教會紙本譜索引</h2><ul><li><a href="https://docs.google.com/spreadsheets/d/1yjKWxC4vCwF4uYDhxnojljy6Ep_slSMs/edit?usp=drive_link" target="_blank" rel="noopener">詩歌查詢試算表</a></li></ul></div>`},
@@ -105,8 +106,6 @@ PAGES.forEach((p,i)=>{
  nav.appendChild(b);
  const s=document.createElement("section");s.id="s-"+p.id;if(i===0)s.className="active";s.innerHTML=p.html;main.appendChild(s);
 });
-const q=document.getElementById("q"),res=document.getElementById("results");
-q.addEventListener("input",()=>{res.textContent=q.value?`搜尋「${q.value}」：正式版將從 1,672 筆歌譜索引即時顯示結果。`:"輸入關鍵字開始搜尋。";});
 const KEY="pschurch_board_demo";
 function renderMsgs(){
  const list=JSON.parse(localStorage.getItem(KEY)||"[]");
