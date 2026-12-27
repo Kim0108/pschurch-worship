@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS Church 敬拜團資源中心</title>
+<style>
+:root{--bg:#0f172a;--card:#ffffff;--ink:#1e293b;--muted:#64748b;--accent:#b45309;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:#f8fafc}
+header{background:linear-gradient(135deg,#0f172a,#334155);color:#fff;padding:48px 20px 36px;text-align:center}
+header h1{margin:0 0 8px;font-size:32px}header p{margin:0;color:#cbd5e1}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;z-index:10}
+nav button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+nav button.active{background:var(--bg);color:#fff}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+section{display:none}section.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:20px}.card h3{margin:18px 0 8px;font-size:16px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+ul{margin:8px 0;padding-left:20px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
+.tile b{display:block;margin-bottom:4px}.tile span{color:var(--muted);font-size:13px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:10px;font-family:inherit}
+.btn{background:var(--bg);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:15px;cursor:pointer}
+.msg{border-top:1px solid var(--line);padding:12px 0}.msg b{margin-right:8px}.msg time{color:var(--muted);font-size:13px}
+.note{color:var(--muted);font-size:14px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+</style>
+</head>
+<body>
+<header>
+<h1>敬拜團資源中心</h1>
+<p>詩歌樂譜、培訓教材、器材流程、主日紀錄，集中查閱</p>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>PS Church 敬拜團資源中心（GitHub 移植原型）</footer>
+<script>
+const PAGES=[
+{id:"home",label:"首頁",html:`
+ <div class="card"><h2>歌譜快搜</h2>
+ <p class="note">原站嵌入的歌譜搜尋已載入 1,672 筆資料。移植版將改為前端索引搜尋，索引由 Drive 歌譜資料夾自動產生。</p>
+ <input id="q" placeholder="輸入歌名搜尋（原型示範）">
+ <div id="results" class="note">輸入關鍵字開始搜尋。</div></div>
+ <div class="card"><h2>快速入口</h2><div class="grid">
+ ${["歌譜","鼓譜","培訓講義","器材清單","敬拜流程表","歷年紀錄","建議與討論"].map(x=>`<div class="tile"><b>${x}</b><span>點上方選單前往</span></div>`).join("")}
+ </div></div>`},
+{id:"songs",label:"歌譜",html:`
+ <div class="card"><h2>歌譜資料夾</h2><p class="note">共 18 個 Drive 資料夾。原型先列名稱與數量，資料夾連結待盤點補齊後填入。</p>
+ <div class="grid">${[["讚美之泉單曲","約35"],["讚美之泉專輯","4"],["灰皮書","約97 PDF"],["約書亞樂團","40"],["新歌頌揚","13"],["JLSS","22"],["新心音樂","20"],["泥土音樂","10"],["KUA敬拜中心","20"],["火把音樂","2"],["The Hope","16"],["以斯拉","7"],["生命河","7"],["真道教會","3"],["我心旋律","4"],["小羊詩歌","10"],["天韻","6"],["其他","約65"]].map(([n,c])=>`<div class="tile"><b>${n}</b><span>${c} 份</span></div>`).join("")}</div></div>
+ <div class="card"><h2>教會紙本譜索引</h2><ul><li><a href="https://docs.google.com/spreadsheets/d/1yjKWxC4vCwF4uYDhxnojljy6Ep_slSMs/edit?usp=drive_link" target="_blank" rel="noopener">詩歌查詢試算表</a></li></ul></div>`},
+{id:"drums",label:"鼓譜",html:`
+ <div class="card"><h2>鼓譜資料夾</h2><ul>
+ <li><a href="https://docs.google.com/folderview?id=1l0txm25v_YpxE6WxUJCDu9RgrlUoo7Rc" target="_blank" rel="noopener">國語詩歌鼓譜（約132）</a></li>
+ <li><a href="https://docs.google.com/folderview?id=1GaExrN_TrIc38-1fk1A8qOB32XNIUbo-" target="_blank" rel="noopener">讚美之泉鼓譜（約268）</a></li>
+ <li><a href="https://docs.google.com/folderview?id=1wdxJrEMqUqVhanN8Uh3f1QINEFhW7aeW" target="_blank" rel="noopener">英文詩歌鼓譜（50）</a></li></ul>
+ <h3>Drum Cover 影片</h3><ul>
+ <li><a href="https://www.youtube.com/playlist?list=PL1giZXF1XTm04BKYruvB-lUqgbssDLD0V" target="_blank" rel="noopener">讚美之泉</a></li>
+ <li><a href="https://www.youtube.com/playlist?list=PL1giZXF1XTm2Ym8dlf6neLKJ85UjVRmW_" target="_blank" rel="noopener">國語詩歌</a></li>
+ <li><a href="https://www.youtube.com/playlist?list=PL1giZXF1XTm2434B0iXVWPvdrx4eYb3mo" target="_blank" rel="noopener">英文詩歌</a></li></ul></div>`},
+{id:"training",label:"培訓中心",html:`
+ <div class="card"><h2>敬拜團培訓</h2><ul>
+ <li><a href="https://drive.google.com/drive/folders/1m89Jklp84QSnLXCpC0tshiUTzp195MJn" target="_blank" rel="noopener">鼓手培訓講義</a></li>
+ <li><a href="https://drive.google.com/drive/folders/1o8wiwpScGkjQUAOVsHYhbL-yLhzrQKVC" target="_blank" rel="noopener">鋼琴培訓講義</a></li>
+ <li><a href="https://docs.google.com/document/d/1E2IGCUMggDCqHczt0qM1GbEp0eEpm3DlFuZtl_enjQA/edit" target="_blank" rel="noopener">電鋼琴操作手冊</a></li>
+ <li><a href="https://drive.google.com/file/d/1wHNDQb594Y7fQ50DGc6P32L4RZFlzoKs/view" target="_blank" rel="noopener">陪唱概念</a></li>
+ <li><a href="https://docs.google.com/document/d/1mVclxOwwQxXjOJhYUyZEDhx9SXCawMU3/edit" target="_blank" rel="noopener">陪唱備忘</a></li>
+ <li><a href="https://docs.google.com/document/d/1Xq6CbR_iTSkmDi0SthQydP_rwTXgm_Rc/edit" target="_blank" rel="noopener">招待同工須知</a></li></ul>
+ <h3>投影音控培訓</h3><ul>
+ <li><a href="https://www.youtube.com/playlist?list=PLW_hStWxw0kI" target="_blank" rel="noopener">Behringer Wing 教學影片</a></li>
+ <li><a href="https://drive.google.com/drive/folders/1bqG4IExFlLsQ96jVtTSMR2IjSFXvXytE" target="_blank" rel="noopener">投影音控操作指引</a></li>
+ <li><a href="https://drive.google.com/drive/folders/1SEEaa-1IckK0K1xBGd_-mKX0ysRt9Jaj" target="_blank" rel="noopener">官方說明書</a></li>
+ <li><a href="https://docs.google.com/document/d/1-Es3xBmLI40abf-UiDElmAVafGwsaQ9wzcZlmbjztz8/edit" target="_blank" rel="noopener">iPad 投影操作步驟</a></li>
+ <li><a href="https://docs.google.com/document/d/1NXxpSMjq4hJENHTZ-wGdFTmJ9dk8UE4yLIm3uBUPTWI/edit" target="_blank" rel="noopener">全程電腦投影操作</a></li>
+ <li><a href="https://docs.google.com/document/d/1mAKjrQpxt2OI1wBriyNXtY_O971Hwi2Wm63tWPp2aWQ/edit" target="_blank" rel="noopener">音控基本操作</a></li>
+ <li><a href="https://docs.google.com/document/d/1sbiQi65FIWADEX0L4l6GzHGxrBIUiERgASMOTTiYAc0/edit" target="_blank" rel="noopener">音控進階操作</a></li></ul></div>`},
+{id:"gear",label:"器材與流程",html:`
+ <div class="card"><h2>器材清單</h2><ul>
+ <li><a href="https://docs.google.com/document/d/1big4oR_obV3LZzmXbMzcc74Lo1nEMdtl/edit?usp=drive_link" target="_blank" rel="noopener">樂器清單與借用登記表</a></li></ul>
+ <h3>敬拜流程表</h3><ul>
+ <li><a href="https://docs.google.com/document/d/1K2tYSb9rGKvaXMT9V36pF0WLrV-1VknF/edit?usp=drive_link" target="_blank" rel="noopener">敬拜流程表範本</a></li></ul></div>`},
+{id:"records",label:"主日與服事紀錄",html:`
+ <div class="card"><h2>歷年服事表</h2><ul>
+ <li><a href="https://drive.google.com/drive/folders/1uaTDr2JjQlrgYQAd0BBgsfBRnm_46Xhv" target="_blank" rel="noopener">歷年服事表資料夾</a></li></ul>
+ <h3>歷年主日詩歌影片</h3><ul>
+ ${[["2023","PLy-aiy31dTNNh88ivInB9eDq2jgT_LMWk"],["2024","PLy-aiy31dTNPSyKpCHNIvm7erTERL2kPd"],["2025","PLy-aiy31dTNOYeRlP7ONPRc41M7CGfZga"],["2026","PLy-aiy31dTNNYKRANxeEzhNND1YCtZdNJ"]].map(([y,id])=>`<li><a href="https://www.youtube.com/playlist?list=${id}" target="_blank" rel="noopener">${y} 年播放清單</a></li>`).join("")}
+ </ul>
+ <h3>會議與活動記錄</h3><ul>
+ <li><a href="https://drive.google.com/drive/folders/1qvhj6z3kqskuMyeGG8R9t4284wzayBpp?usp=drive_link" target="_blank" rel="noopener">歷年聚餐、開會紀錄</a></li></ul></div>`},
+{id:"board",label:"建議與討論",html:`
+ <div class="card"><h2>留言板</h2>
+ <p class="note">歡迎大家上來留言，任何建議或想法都歡迎。原型示範：留言先存在本機瀏覽器，正式版改串 Apps Script 寫入試算表並審核後顯示，訪客免註冊。</p>
+ <input id="nick" placeholder="暱稱">
+ <textarea id="text" rows="3" placeholder="寫下你的建議或想法"></textarea>
+ <button class="btn" id="send">送出留言</button>
+ <div id="msgs"></div></div>`}
+];
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+PAGES.forEach((p,i)=>{
+ const b=document.createElement("button");b.textContent=p.label;if(i===0)b.className="active";
+ b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));
+ document.getElementById("s-"+p.id).classList.add("active");window.scrollTo({top:0});};
+ nav.appendChild(b);
+ const s=document.createElement("section");s.id="s-"+p.id;if(i===0)s.className="active";s.innerHTML=p.html;main.appendChild(s);
+});
+const q=document.getElementById("q"),res=document.getElementById("results");
+q.addEventListener("input",()=>{res.textContent=q.value?`搜尋「${q.value}」：正式版將從 1,672 筆歌譜索引即時顯示結果。`:"輸入關鍵字開始搜尋。";});
+const KEY="pschurch_board_demo";
+function renderMsgs(){
+ const list=JSON.parse(localStorage.getItem(KEY)||"[]");
+ document.getElementById("msgs").innerHTML=list.map(m=>`<div class="msg"><b></b><time></time><div></div></div>`).join("")||'<p class="note">尚無留言。</p>';
+ [...document.querySelectorAll("#msgs .msg")].forEach((el,i)=>{el.querySelector("b").textContent=list[i].nick;el.querySelector("time").textContent=list[i].time;el.querySelector("div").textContent=list[i].text;});
+}
+document.getElementById("send").onclick=()=>{
+ const nick=document.getElementById("nick").value.trim()||"匿名";
+ const text=document.getElementById("text").value.trim();if(!text)return;
+ const list=JSON.parse(localStorage.getItem(KEY)||"[]");
+ list.unshift({nick,text,time:new Date().toLocaleString("zh-TW")});
+ localStorage.setItem(KEY,JSON.stringify(list));
+ document.getElementById("text").value="";renderMsgs();
+};
+renderMsgs();
+</script>
+</body>
+</html>
