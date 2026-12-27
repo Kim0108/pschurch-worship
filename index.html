@@ -48,8 +48,7 @@ const PAGES=[
 {id:"songs",label:"歌譜",html:`
  <div class="card"><h2>歌譜快搜</h2>
  <iframe src="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" title="歌譜搜尋系統" style="width:100%;height:680px;border:0;border-radius:10px" loading="lazy"></iframe></div>
- <div class="card"><h2>歌譜資料夾</h2><p class="note">共 18 個 Drive 資料夾。原型先列名稱與數量，資料夾連結待盤點補齊後填入。</p>
- <div class="grid">${[["讚美之泉單曲","約35"],["讚美之泉專輯","4"],["灰皮書","約97 PDF"],["約書亞樂團","40"],["新歌頌揚","13"],["JLSS","22"],["新心音樂","20"],["泥土音樂","10"],["KUA敬拜中心","20"],["火把音樂","2"],["The Hope","16"],["以斯拉","7"],["生命河","7"],["真道教會","3"],["我心旋律","4"],["小羊詩歌","10"],["天韻","6"],["其他","約65"]].map(([n,c])=>`<div class="tile"><b>${n}</b><span>${c} 份</span></div>`).join("")}</div></div>
+ <div class="card"><h2>歌譜資料夾</h2><p class="note">共 18 個 Drive 資料夾，點選開啟。</p><div class="grid"><a class="tile" href="https://drive.google.com/drive/folders/1XcgiCO2XDeyfkwcnmXO4UZ9TCSItAYoB" target="_blank" rel="noopener"><b>讚美之泉（單曲）</b><span>約35 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1iyDoe66cYdsEhZ56RyOjcKGD0Ajslmod" target="_blank" rel="noopener"><b>讚美之泉（專輯）</b><span>4 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1T-KIjGCzbEj_NIrp8m-AiLdMCW_CpIpH" target="_blank" rel="noopener"><b>敬拜事奉詩歌（灰皮）</b><span>約97 PDF 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1yJ9iH_NY2ByFS3v7XaTVI0Ams2MI2lfi" target="_blank" rel="noopener"><b>約書亞</b><span>40 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1-qomy52k7eQGkOzYQZoFkVJC15AfbeR8" target="_blank" rel="noopener"><b>新歌頌揚</b><span>13 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1k41pCldviKIApdyHWMAWSgyOjdoLccLY" target="_blank" rel="noopener"><b>JLSS</b><span>22 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1rei7t432ldePHWm92PPPBJqrX-4yrAY5" target="_blank" rel="noopener"><b>新心音樂事工</b><span>20 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/14edXyvRCQlOOB0YNTpJ13H9J27IuQxj1" target="_blank" rel="noopener"><b>泥土音樂</b><span>10 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1wMj-h9N6IdqsmNRcH0KJDEjM-oqzBcjb" target="_blank" rel="noopener"><b>KUA Worship</b><span>20 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1mPrQ7w8kCnX9jiKHev8TGT3dbn8gph97" target="_blank" rel="noopener"><b>火把音樂</b><span>2 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1ffsjXR5YV4JPYzg4zg6m0PraliNUc4vp" target="_blank" rel="noopener"><b>The Hope Music</b><span>16 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1GUiAcioIlWxmKeL8l2z0SQU1So4uPQd8" target="_blank" rel="noopener"><b>以斯拉</b><span>7 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1EMx9RGPQztLd5-CcBTOC9GNgdwPOS93N" target="_blank" rel="noopener"><b>生命河</b><span>7 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1JKzUoAJkefvxAbGmVBR3tAmpJKMZFdTV" target="_blank" rel="noopener"><b>真道教會</b><span>3 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/15F16AJk1RZkGzuF1St2J7WNrSEwuS3wa" target="_blank" rel="noopener"><b>我心旋律</b><span>4 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1FiJjjFEy7q-KI-T18n_6SzMqaZxRhnMR" target="_blank" rel="noopener"><b>小羊詩歌</b><span>10 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1JGYr7cGa-vUqetUyh3JAyCyAy9gDktPL" target="_blank" rel="noopener"><b>天韻</b><span>6 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/14W20HvUORLrtQCPYJYL1PwnH9Dd13UBE" target="_blank" rel="noopener"><b>其他</b><span>約65 份</span></a></div></div>
  <div class="card"><h2>教會紙本譜索引</h2><ul><li><a href="https://docs.google.com/spreadsheets/d/1yjKWxC4vCwF4uYDhxnojljy6Ep_slSMs/edit?usp=drive_link" target="_blank" rel="noopener">詩歌查詢試算表</a></li></ul></div>`},
 {id:"drums",label:"鼓譜",html:`
  <div class="card"><h2>鼓譜資料夾</h2><ul>
@@ -91,9 +90,11 @@ const PAGES=[
  <li><a href="https://drive.google.com/drive/folders/1qvhj6z3kqskuMyeGG8R9t4284wzayBpp?usp=drive_link" target="_blank" rel="noopener">歷年聚餐、開會紀錄</a></li></ul></div>`},
 {id:"board",label:"建議與討論",html:`
  <div class="card"><h2>留言板</h2>
- <p class="note">歡迎大家上來留言，任何建議或想法都歡迎。原型示範：留言先存在本機瀏覽器，正式版改串 Apps Script 寫入試算表並審核後顯示，訪客免註冊。</p>
+ <p class="note">歡迎大家上來留言，任何建議或想法都歡迎，免註冊。留言送出後經審核顯示。</p>
  <input id="nick" placeholder="暱稱">
  <textarea id="text" rows="3" placeholder="寫下你的建議或想法"></textarea>
+ <input id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+ <div id="board-status" class="note"></div>
  <button class="btn" id="send">送出留言</button>
  <div id="msgs"></div></div>`}
 ];
@@ -106,19 +107,38 @@ PAGES.forEach((p,i)=>{
  nav.appendChild(b);
  const s=document.createElement("section");s.id="s-"+p.id;if(i===0)s.className="active";s.innerHTML=p.html;main.appendChild(s);
 });
+const BOARD_API_URL=""; // 填入留言板 Apps Script /exec 網址後啟用正式版
 const KEY="pschurch_board_demo";
-function renderMsgs(){
- const list=JSON.parse(localStorage.getItem(KEY)||"[]");
- document.getElementById("msgs").innerHTML=list.map(m=>`<div class="msg"><b></b><time></time><div></div></div>`).join("")||'<p class="note">尚無留言。</p>';
- [...document.querySelectorAll("#msgs .msg")].forEach((el,i)=>{el.querySelector("b").textContent=list[i].nick;el.querySelector("time").textContent=list[i].time;el.querySelector("div").textContent=list[i].text;});
+function esc(t){const d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+function showMsgs(list){
+ document.getElementById("msgs").innerHTML=list.map(m=>`<div class="msg"><b>${esc(m.nick)}</b><time>${esc(m.time)}</time><div>${esc(m.text)}</div></div>`).join("")||'<p class="note">尚無留言。</p>';
 }
-document.getElementById("send").onclick=()=>{
+async function renderMsgs(){
+ if(BOARD_API_URL){
+  try{const r=await fetch(BOARD_API_URL);const d=await r.json();showMsgs(d.list||[]);}
+  catch(e){document.getElementById("board-status").textContent="留言載入失敗，請稍後再試。";}
+ }else{
+  showMsgs(JSON.parse(localStorage.getItem(KEY)||"[]"));
+ }
+}
+document.getElementById("send").onclick=async()=>{
  const nick=document.getElementById("nick").value.trim()||"匿名";
  const text=document.getElementById("text").value.trim();if(!text)return;
- const list=JSON.parse(localStorage.getItem(KEY)||"[]");
- list.unshift({nick,text,time:new Date().toLocaleString("zh-TW")});
- localStorage.setItem(KEY,JSON.stringify(list));
- document.getElementById("text").value="";renderMsgs();
+ const status=document.getElementById("board-status");
+ if(BOARD_API_URL){
+  status.textContent="送出中…";
+  try{
+   const r=await fetch(BOARD_API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({nick,text,hp:document.getElementById("hp").value})});
+   const d=await r.json();
+   status.textContent=d.ok?"留言已送出，審核後顯示，謝謝！":"送出失敗："+(d.error||"請稍後再試");
+   if(d.ok)document.getElementById("text").value="";
+  }catch(e){status.textContent="送出失敗，請稍後再試。";}
+ }else{
+  const list=JSON.parse(localStorage.getItem(KEY)||"[]");
+  list.unshift({nick,text,time:new Date().toLocaleString("zh-TW")});
+  localStorage.setItem(KEY,JSON.stringify(list));
+  document.getElementById("text").value="";renderMsgs();
+ }
 };
 renderMsgs();
 </script>
