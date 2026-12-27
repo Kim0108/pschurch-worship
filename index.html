@@ -107,7 +107,7 @@ PAGES.forEach((p,i)=>{
  nav.appendChild(b);
  const s=document.createElement("section");s.id="s-"+p.id;if(i===0)s.className="active";s.innerHTML=p.html;main.appendChild(s);
 });
-const BOARD_API_URL=""; // 填入留言板 Apps Script /exec 網址後啟用正式版
+const BOARD_API_URL="https://script.google.com/macros/s/AKfycbyM5aIEX5-5ACJWE6mOpOAc8w-XNawRGZfvsR_sYZSjw2pmCnr4WPn4UmY7Rx6II14s/exec"; // 填入留言板 Apps Script /exec 網址後啟用正式版
 const KEY="pschurch_board_demo";
 function esc(t){const d=document.createElement("div");d.textContent=t;return d.innerHTML;}
 function showMsgs(list){
