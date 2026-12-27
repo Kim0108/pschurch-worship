@@ -5,37 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PS Church 敬拜團資源中心</title>
 <style>
-:root{--bg:#0f172a;--card:#ffffff;--ink:#1e293b;--muted:#64748b;--accent:#b45309;--line:#e2e8f0}
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:#f8fafc}
-header{background:linear-gradient(135deg,#0f172a,#334155);color:#fff;padding:48px 20px 36px;text-align:center}
-header h1{margin:0 0 8px;font-size:32px}header p{margin:0;color:#cbd5e1}
-nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px;z-index:10}
-nav button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--ink)}
-nav button.active{background:var(--bg);color:#fff}
-main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
-section{display:none}section.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-.card h2{margin:0 0 12px;font-size:20px}.card h3{margin:18px 0 8px;font-size:16px}
+:root{--bg:#0b1020;--ink:#1c2434;--muted:#687386;--accent:#c47b12;--accent2:#7c5cd6;--line:#e6e9f2;--card:#fff;--soft:#f4f6fb;--shadow:0 10px 30px rgba(16,24,48,.08)}
+@media(prefers-color-scheme:dark){:root{--ink:#e8ecf6;--muted:#9aa6bd;--line:#26304a;--card:#141b30;--soft:#0e1426;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--soft);line-height:1.6}
+header{position:relative;overflow:hidden;color:#fff;text-align:center;padding:64px 20px 52px;background:radial-gradient(600px 300px at 20% -10%,rgba(196,123,18,.55),transparent 60%),radial-gradient(700px 340px at 85% 0%,rgba(124,92,214,.5),transparent 60%),linear-gradient(150deg,#0b1020,#1b2447 60%,#2a2150)}
+header::after{content:"";position:absolute;inset:auto -10% -70px;height:120px;background:radial-gradient(50% 100% at 50% 0,rgba(255,255,255,.14),transparent 70%)}
+header .kicker{letter-spacing:.35em;font-size:12px;color:#f2c879;margin:0 0 10px;text-transform:uppercase}
+header h1{margin:0 0 10px;font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:.04em}
+header p{margin:0;color:#c9d2ea;font-size:15px}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{border:1px solid transparent;background:transparent;padding:8px 16px;border-radius:999px;font-size:15px;cursor:pointer;white-space:nowrap;color:var(--muted);font-family:inherit;transition:.2s}
+nav button:hover{color:var(--ink);background:var(--soft)}
+nav button.active{background:linear-gradient(135deg,var(--accent),#e09a2b);color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(196,123,18,.35)}
+main{max-width:920px;margin:0 auto;padding:28px 16px 72px}
+section{display:none}section.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 14px;font-size:21px;display:flex;align-items:center;gap:10px}
+.card h2::before{content:"";width:5px;height:22px;border-radius:3px;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.card h3{margin:20px 0 8px;font-size:16px}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-ul{margin:8px 0;padding-left:20px;line-height:1.9}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.tile{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
-.tile b{display:block;margin-bottom:4px}.tile span{color:var(--muted);font-size:13px}
-input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;margin-bottom:10px;font-family:inherit}
-.btn{background:var(--bg);color:#fff;border:0;border-radius:999px;padding:10px 22px;font-size:15px;cursor:pointer}
-.msg{border-top:1px solid var(--line);padding:12px 0}.msg b{margin-right:8px}.msg time{color:var(--muted);font-size:13px}
+ul{margin:8px 0;padding-left:20px;line-height:2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.tile{display:block;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);color:var(--ink);transition:.2s}
+a.tile:hover{text-decoration:none;transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.tile b{display:block;margin-bottom:4px;font-size:16px}.tile span{color:var(--muted);font-size:13px}
+input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;margin-bottom:12px;font-family:inherit;background:var(--card);color:var(--ink);transition:.2s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(196,123,18,.18)}
+.btn{background:linear-gradient(135deg,var(--accent),#e09a2b);color:#fff;border:0;border-radius:999px;padding:11px 26px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 6px 16px rgba(196,123,18,.3)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
+.msg{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.msg b{margin-right:8px}.msg time{color:var(--muted);font-size:13px}.msg div{margin-top:4px;white-space:pre-wrap}
 .note{color:var(--muted);font-size:14px;line-height:1.7}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+iframe{border-radius:14px;background:#fff}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 40px}
+@media(max-width:560px){.card{padding:18px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}header{padding:48px 16px 40px}}
 </style>
 </head>
 <body>
 <header>
+<p class="kicker">PS Church Worship</p>
 <h1>敬拜團資源中心</h1>
 <p>詩歌樂譜、培訓教材、器材流程、主日紀錄，集中查閱</p>
 </header>
 <nav id="nav"></nav>
 <main id="main"></main>
-<footer>PS Church 敬拜團資源中心（GitHub 移植原型）</footer>
+<footer>PS Church 敬拜團資源中心</footer>
 <script>
 const PAGES=[
 {id:"home",label:"首頁",html:`
