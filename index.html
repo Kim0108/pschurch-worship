@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){:root{--ink:#e8ecf6;--muted:#9aa6bd;--line:#26304a;--card:#141b30;--soft:#0e1426;--shadow:0 10px 30px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--soft);line-height:1.6}
-header{position:relative;overflow:hidden;color:#fff;text-align:center;padding:72px 20px 60px;background-image:linear-gradient(rgba(11,16,32,.72),rgba(27,36,71,.78)),url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=1600&q=80');background-size:cover;background-position:center;radial-gradient(600px 300px at 20% -10%,rgba(196,123,18,.55),transparent 60%),radial-gradient(700px 340px at 85% 0%,rgba(124,92,214,.5),transparent 60%),linear-gradient(150deg,#0b1020,#1b2447 60%,#2a2150)}
+header{position:relative;overflow:hidden;color:#fff;text-align:center;padding:64px 20px 52px;background:radial-gradient(600px 300px at 20% -10%,rgba(196,123,18,.55),transparent 60%),radial-gradient(700px 340px at 85% 0%,rgba(124,92,214,.5),transparent 60%),linear-gradient(150deg,#0b1020,#1b2447 60%,#2a2150);radial-gradient(600px 300px at 20% -10%,rgba(196,123,18,.55),transparent 60%),radial-gradient(700px 340px at 85% 0%,rgba(124,92,214,.5),transparent 60%),linear-gradient(150deg,#0b1020,#1b2447 60%,#2a2150)}
 header::after{content:"";position:absolute;inset:auto -10% -70px;height:120px;background:radial-gradient(50% 100% at 50% 0,rgba(255,255,255,.14),transparent 70%)}
 header .kicker{letter-spacing:.35em;font-size:12px;color:#f2c879;margin:0 0 10px;text-transform:uppercase}
 header h1{margin:0 0 10px;font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:.04em}
@@ -39,7 +39,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 
 .msg{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
 .msg b{margin-right:8px}.msg time{color:var(--muted);font-size:13px}.msg div{margin-top:4px;white-space:pre-wrap}
 .note{color:var(--muted);font-size:14px;line-height:1.7}
-.banner{width:100%;height:180px;object-fit:cover;border-radius:14px;margin-bottom:16px;display:block}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:6px 0}
+.flow .step{flex:1 1 120px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.flow .step b{display:block;margin-bottom:4px}.flow .step span{color:var(--muted);font-size:13px}
+.flow .arrow{align-self:center;padding:0 6px;color:var(--accent);font-weight:800}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gallery figure{margin:0;position:relative;border-radius:14px;overflow:hidden}
 .gallery img{width:100%;height:150px;object-fit:cover;display:block;transition:.3s}
@@ -66,16 +69,10 @@ const PAGES=[
  <div class="card"><h2>歌譜快搜</h2>
  <iframe src="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" title="歌譜搜尋系統" style="width:100%;height:680px;border:0;border-radius:10px" loading="lazy"></iframe>
  <p class="note">若搜尋區未載入，請<a href="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" target="_blank" rel="noopener">點此開啟歌譜搜尋系統</a>。</p></div>
- <div class="card"><h2>敬拜時刻</h2><div class="gallery">
-<figure><img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=800&q=80" alt="鋼琴敬拜" loading="lazy"><figcaption>鋼琴與敬拜</figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800&q=80" alt="吉他敬拜" loading="lazy"><figcaption>吉他敬拜</figcaption></figure>
-<figure><img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=800&q=80" alt="鼓手敬拜" loading="lazy"><figcaption>鼓手敬拜</figcaption></figure>
-</div><p class="note" style="margin-top:10px">示意圖來源：Unsplash 免費圖庫，之後可換成教會自己的照片。</p></div>
-<div class="card"><h2>快速入口</h2><div class="grid">
+ <div class="card"><h2>快速入口</h2><div class="grid">
  ${[["歌譜","songs","搜尋與資料夾"],["鼓譜","drums","鼓譜與 Drum Cover"],["培訓講義","training","講義與操作指引"],["器材與流程","gear","器材清單與流程表"],["主日與服事紀錄","records","歷年服事與影片"],["建議與討論","board","留言板"]].map(([x,id,d])=>`<a class="tile" href="#" data-page="${id}"><b>${x}</b><span>${d}</span></a>`).join("")}
  </div></div>`},
 {id:"songs",label:"歌譜",html:`
- <img class="banner" src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1200&q=80" alt="敬拜歌譜示意圖" loading="lazy">
  <div class="card"><h2>歌譜快搜</h2>
  <iframe src="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" title="歌譜搜尋系統" style="width:100%;height:680px;border:0;border-radius:10px" loading="lazy"></iframe></div>
  <div class="card"><h2>歌譜資料夾</h2><p class="note">共 18 個 Drive 資料夾，點選開啟。</p><div class="grid"><a class="tile" href="https://drive.google.com/drive/folders/1XcgiCO2XDeyfkwcnmXO4UZ9TCSItAYoB" target="_blank" rel="noopener"><b>讚美之泉（單曲）</b><span>約35 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1iyDoe66cYdsEhZ56RyOjcKGD0Ajslmod" target="_blank" rel="noopener"><b>讚美之泉（專輯）</b><span>4 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1T-KIjGCzbEj_NIrp8m-AiLdMCW_CpIpH" target="_blank" rel="noopener"><b>敬拜事奉詩歌（灰皮）</b><span>約97 PDF 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1yJ9iH_NY2ByFS3v7XaTVI0Ams2MI2lfi" target="_blank" rel="noopener"><b>約書亞</b><span>40 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1-qomy52k7eQGkOzYQZoFkVJC15AfbeR8" target="_blank" rel="noopener"><b>新歌頌揚</b><span>13 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1k41pCldviKIApdyHWMAWSgyOjdoLccLY" target="_blank" rel="noopener"><b>JLSS</b><span>22 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1rei7t432ldePHWm92PPPBJqrX-4yrAY5" target="_blank" rel="noopener"><b>新心音樂事工</b><span>20 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/14edXyvRCQlOOB0YNTpJ13H9J27IuQxj1" target="_blank" rel="noopener"><b>泥土音樂</b><span>10 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1wMj-h9N6IdqsmNRcH0KJDEjM-oqzBcjb" target="_blank" rel="noopener"><b>KUA Worship</b><span>20 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1mPrQ7w8kCnX9jiKHev8TGT3dbn8gph97" target="_blank" rel="noopener"><b>火把音樂</b><span>2 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1ffsjXR5YV4JPYzg4zg6m0PraliNUc4vp" target="_blank" rel="noopener"><b>The Hope Music</b><span>16 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1GUiAcioIlWxmKeL8l2z0SQU1So4uPQd8" target="_blank" rel="noopener"><b>以斯拉</b><span>7 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1EMx9RGPQztLd5-CcBTOC9GNgdwPOS93N" target="_blank" rel="noopener"><b>生命河</b><span>7 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1JKzUoAJkefvxAbGmVBR3tAmpJKMZFdTV" target="_blank" rel="noopener"><b>真道教會</b><span>3 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/15F16AJk1RZkGzuF1St2J7WNrSEwuS3wa" target="_blank" rel="noopener"><b>我心旋律</b><span>4 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1FiJjjFEy7q-KI-T18n_6SzMqaZxRhnMR" target="_blank" rel="noopener"><b>小羊詩歌</b><span>10 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/1JGYr7cGa-vUqetUyh3JAyCyAy9gDktPL" target="_blank" rel="noopener"><b>天韻</b><span>6 份</span></a><a class="tile" href="https://drive.google.com/drive/folders/14W20HvUORLrtQCPYJYL1PwnH9Dd13UBE" target="_blank" rel="noopener"><b>其他</b><span>約65 份</span></a></div></div>
@@ -106,6 +103,15 @@ const PAGES=[
  <li><a href="https://docs.google.com/document/d/1mAKjrQpxt2OI1wBriyNXtY_O971Hwi2Wm63tWPp2aWQ/edit" target="_blank" rel="noopener">音控基本操作</a></li>
  <li><a href="https://docs.google.com/document/d/1sbiQi65FIWADEX0L4l6GzHGxrBIUiERgASMOTTiYAc0/edit" target="_blank" rel="noopener">音控進階操作</a></li></ul></div>`},
 {id:"gear",label:"器材與流程",html:`
+ <div class="card"><h2>主日敬拜流程示意圖</h2>
+<div class="flow">
+<div class="step"><b>預備</b><span>器材開機、試音</span></div><div class="arrow">→</div>
+<div class="step"><b>彩排</b><span>走位、音量平衡</span></div><div class="arrow">→</div>
+<div class="step"><b>敬拜</b><span>主領帶領、投影歌詞</span></div><div class="arrow">→</div>
+<div class="step"><b>信息</b><span>講員、投影經文</span></div><div class="arrow">→</div>
+<div class="step"><b>回應與結束</b><span>回應詩歌、報告</span></div>
+</div>
+<p class="note">示意圖，之後可依實際流程調整步驟與說明。</p></div>
  <div class="card"><h2>器材清單</h2><ul>
  <li><a href="https://docs.google.com/document/d/1big4oR_obV3LZzmXbMzcc74Lo1nEMdtl/edit?usp=drive_link" target="_blank" rel="noopener">樂器清單與借用登記表</a></li></ul>
  <h3>敬拜流程表</h3><ul>
