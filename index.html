@@ -185,7 +185,7 @@ fetch(document.getElementById("flow-img").dataset.b64).then(r=>r.text()).then(t=
  document.getElementById("flow-img").src=url;document.getElementById("flow-link").href=url;
 });
 
-const DRUM_API="https://script.google.com/macros/s/AKfycbw32iHAZnGxTvBgF8bD0ims8FS68KUsYILdJL54-YscVFTCYem1Td9ZLdCqnV1_WEN_Dg/exec?api=1";
+const DRUM_API="https://script.google.com/macros/s/AKfycbwpIxtmx62GJIyGq7p4QyZfQ5xD4pfdkQJxn6Bu5NJYkOwK2vmmV3H4EBTmxopIms9lYQ/exec?api=1&type=drum";
 let drumFiles=[];
 fetch(DRUM_API).then(r=>r.json()).then(d=>{
  drumFiles=(Array.isArray(d)?d:[]).filter(f=>(f.mimeType==="application/pdf"||f.mimeType.startsWith("image/")));
@@ -198,7 +198,7 @@ document.getElementById("drum-q").addEventListener("input",e=>{
  box.innerHTML=hits.length?hits.map(f=>'<a class="tile" href="'+f.webViewLink+'" target="_blank" rel="noopener" style="display:block;margin:8px 0"><b>'+f.name+'</b><span>'+f.folderName+'</span></a>').join(""):'<p class="note">找不到符合的鼓譜</p>';
 });
 
-const SONG_API="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec?api=1";
+const SONG_API="https://script.google.com/macros/s/AKfycbwpIxtmx62GJIyGq7p4QyZfQ5xD4pfdkQJxn6Bu5NJYkOwK2vmmV3H4EBTmxopIms9lYQ/exec?api=1&type=song";
 let songFiles=[];
 fetch(SONG_API).then(r=>r.json()).then(d=>{
  songFiles=(Array.isArray(d)?d:[]).filter(f=>(f.mimeType==="application/pdf"||f.mimeType.startsWith("image/")));
