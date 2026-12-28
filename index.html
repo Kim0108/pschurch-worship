@@ -129,7 +129,7 @@ const PAGES=[
  <li><a href="https://drive.google.com/drive/folders/1qvhj6z3kqskuMyeGG8R9t4284wzayBpp?usp=drive_link" target="_blank" rel="noopener">歷年聚餐、開會紀錄</a></li></ul></div>`},
 {id:"board",label:"建議與討論",html:`
  <div class="card"><h2>留言板</h2>
- <p class="note">歡迎大家上來留言，任何建議或想法都歡迎，免註冊。留言送出後經審核顯示。</p>
+ <p class="note">歡迎大家上來留言，任何建議或想法都歡迎，免註冊，留言送出後直接顯示。</p>
  <input id="nick" placeholder="暱稱">
  <textarea id="text" rows="3" placeholder="寫下你的建議或想法"></textarea>
  <input id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -172,7 +172,7 @@ document.getElementById("send").onclick=async()=>{
   try{
    const r=await fetch(BOARD_API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({nick,text,hp:document.getElementById("hp").value})});
    const d=await r.json();
-   status.textContent=d.ok?"留言已送出，審核後顯示，謝謝！":"送出失敗："+(d.error||"請稍後再試");
+   status.textContent=d.ok?"留言已送出，謝謝！":"送出失敗："+(d.error||"請稍後再試");if(d.ok)renderMsgs();
    if(d.ok)document.getElementById("text").value="";
   }catch(e){status.textContent="送出失敗，請稍後再試。";}
  }else{

@@ -3,7 +3,7 @@
  * 部署方式：Apps Script 新專案貼上此檔，部署為網頁應用程式，
  * 執行身分選「我」，存取權選「所有人」。把 /exec 網址填回網站前端 BOARD_API_URL。
  * 留言寫入本專案綁定的試算表（或下方 SHEET_ID 指定的試算表）「留言」工作表，
- * 狀態預設「待審核」，管理員在試算表改為「已核准」後才會顯示在網站。
+ * 留言直接顯示；管理員可在試算表把狀態改為「已隱藏」下架。
  */
 const SHEET_ID = ''; // 留空 = 使用綁定的試算表；獨立專案請填試算表 ID
 const SHEET_NAME = '留言';
@@ -36,7 +36,7 @@ function doGet() {
   return json_({ ok: true, list });
 }
 
-/** POST：新增留言（狀態待審核）。body 為 JSON {nick, text, hp}，hp 為蜜罐欄位。 */
+/** POST：新增留言（直接顯示）。body 為 JSON {nick, text, hp}，hp 為蜜罐欄位。 */
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents || '{}');
@@ -44,7 +44,7 @@ function doPost(e) {
     const nick = String(data.nick || '匿名').trim().slice(0, MAX_NICK) || '匿名';
     const text = String(data.text || '').trim().slice(0, MAX_TEXT);
     if (!text) return json_({ ok: false, error: '留言不可空白' });
-    sheet_().appendRow([new Date(), nick, text, '待審核']);
+    sheet_().appendRow([new Date(), nick, text, '已核准']);
     return json_({ ok: true, pending: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
