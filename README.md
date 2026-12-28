@@ -44,13 +44,7 @@ GitHub Pages（index.html 靜態前端）
 ### 留言板
 - 留言寫入試算表「留言」工作表，狀態預設直接顯示；下架改「已隱藏」。
 
-### 版面調整
-- 使用 Muse「網站版面編輯器」空間拖拉排版，排好後由 Muse 讀取版面 JSON 產生 HTML 推上 GitHub。注意：搜尋區塊已改原生版，同步版面時勿覆蓋回舊 iframe。
-
 ### Apps Script 注意事項
-- 改程式後部署必須選「新版本」、存取權「任何人」，否則網站讀不到（手機 iframe 曾因此 401）。
+- 改程式後部署必須選「新版本」、存取權「任何人」，否則網站讀不到。
 - 更新清單等密碼不進 repo，留在 Google 端（Script Properties）。
-- 舊版歌譜/鼓譜搜尋 Apps Script 與索引 JSON 已退役，僅作備援。
-
-## 隱私說明
-本 repo 為 public，網站與連結為「有連結就能開啟」（與原 Google Sites 相同）。連結清單集中公開、可能被搜尋引擎索引；若需私人化，評估 Cloudflare Pages + Access 或綁定自有網域（網域只改網址，不改變公開程度）。
+- 舊版歌譜/鼓譜搜尋 Apps Script 與索引 JSON 在此版已不使用，僅作備援。
