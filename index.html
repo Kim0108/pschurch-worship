@@ -107,7 +107,7 @@ const PAGES=[
  <li><a href="https://docs.google.com/document/d/1sbiQi65FIWADEX0L4l6GzHGxrBIUiERgASMOTTiYAc0/edit" target="_blank" rel="noopener">音控進階操作</a></li></ul></div>`},
 {id:"gear",label:"器材與流程",html:`
  <div class="card"><h2>敬拜流程表（11/29）</h2>
-<a href="assets/worship-flow-1129.webp" target="_blank" rel="noopener"><img src="assets/worship-flow-1129.webp" alt="敬拜流程表 11/29" style="width:100%;border-radius:12px;border:1px solid var(--line)" loading="lazy"></a>
+<a id="flow-link" href="#" target="_blank" rel="noopener"><img id="flow-img" data-b64="assets/worship-flow-1129.webp" alt="敬拜流程表 11/29" style="width:100%;border-radius:12px;border:1px solid var(--line)" loading="lazy"></a>
 <p class="note">點圖可放大檢視。</p></div>
 <div class="step"><b>彩排</b><span>走位、音量平衡</span></div><div class="arrow">→</div>
 <div class="step"><b>敬拜</b><span>主領帶領、投影歌詞</span></div><div class="arrow">→</div>
@@ -184,6 +184,12 @@ document.getElementById("send").onclick=async()=>{
 };
 document.querySelectorAll("[data-page]").forEach(el=>{if(el.tagName==="A")el.onclick=e=>{e.preventDefault();goPage(el.dataset.page);};});
 renderMsgs();
+fetch(document.getElementById("flow-img").dataset.b64).then(r=>r.text()).then(t=>{
+ const bin=atob(t.trim());const bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const url=URL.createObjectURL(new Blob([bytes],{type:"image/webp"}));
+ document.getElementById("flow-img").src=url;document.getElementById("flow-link").href=url;
+});
 </script>
 </body>
 </html>
