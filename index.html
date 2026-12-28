@@ -67,7 +67,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 16px 40p
 const PAGES=[
 {id:"home",label:"首頁",html:`
 <div class="card"><h2>歌譜快搜</h2>
-<iframe src="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" title="歌譜搜尋系統" style="width:100%;height:680px;border:0;border-radius:10px" loading="lazy"></iframe><p class="note">若搜尋區未載入，請<a href="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" target="_blank" rel="noopener">點此開啟歌譜搜尋系統</a>。</p>
+<input class="song-q" data-box="song-results-1" placeholder="搜尋歌名、編號或關鍵字">
+<div class="note song-status">歌譜資料載入中…</div>
+<div id="song-results-1"></div>
 <p class="note">若搜尋區未載入，請點此開啟歌譜搜尋系統（同上方嵌入網址）。</p>
 </div>
 <div class="card"><h2>快速入口</h2>
@@ -75,7 +77,9 @@ const PAGES=[
 </div>`},
 {id:"songs",label:"歌譜",html:`
 <div class="card"><h2>歌譜快搜</h2>
-<iframe src="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" title="歌譜搜尋系統" style="width:100%;height:680px;border:0;border-radius:10px" loading="lazy"></iframe><p class="note">若搜尋區未載入，請<a href="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec" target="_blank" rel="noopener">點此開啟歌譜搜尋系統</a>。</p>
+<input class="song-q" data-box="song-results-2" placeholder="搜尋歌名、編號或關鍵字">
+<div class="note song-status">歌譜資料載入中…</div>
+<div id="song-results-2"></div>
 </div>
 <div class="card"><h2>歌譜資料夾</h2>
 <p class="note">共 18 個 Drive 資料夾，點選開啟。</p>
@@ -86,7 +90,9 @@ const PAGES=[
 </div>`},
 {id:"drums",label:"鼓譜",html:`
 <div class="card"><h2>鼓譜快搜</h2>
-<iframe src="https://script.google.com/macros/s/AKfycbw32iHAZnGxTvBgF8bD0ims8FS68KUsYILdJL54-YscVFTCYem1Td9ZLdCqnV1_WEN_Dg/exec" title="鼓譜搜尋系統" style="width:100%;height:680px;border:0;border-radius:10px" loading="lazy"></iframe><p class="note">若搜尋區未載入，請<a href="https://script.google.com/macros/s/AKfycbw32iHAZnGxTvBgF8bD0ims8FS68KUsYILdJL54-YscVFTCYem1Td9ZLdCqnV1_WEN_Dg/exec" target="_blank" rel="noopener">點此開啟鼓譜搜尋系統</a>。</p>
+<input id="drum-q" placeholder="搜尋鼓譜歌名、編號或關鍵字">
+<div id="drum-status" class="note">鼓譜資料載入中…</div>
+<div id="drum-results"></div>
 </div>
 <div class="card"><h2>鼓譜資料夾</h2>
 <div class="grid"><a class="tile" href="https://docs.google.com/folderview?id=1l0txm25v_YpxE6WxUJCDu9RgrlUoo7Rc" target="_blank" rel="noopener"><b>國語詩歌鼓譜（約132）</b><span></span></a><a class="tile" href="https://docs.google.com/folderview?id=1GaExrN_TrIc38-1fk1A8qOB32XNIUbo-" target="_blank" rel="noopener"><b>讚美之泉鼓譜（約268）</b><span></span></a><a class="tile" href="https://docs.google.com/folderview?id=1wdxJrEMqUqVhanN8Uh3f1QINEFhW7aeW" target="_blank" rel="noopener"><b>英文詩歌鼓譜（50）</b><span></span></a></div>
@@ -161,8 +167,7 @@ document.getElementById("send").onclick=async()=>{
   try{
    const r=await fetch(BOARD_API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({nick,text,hp:document.getElementById("hp").value})});
    const d=await r.json();
-   status.textContent=d.ok?"留言已送出，謝謝！":"送出失敗："+(d.error||"請稍後再試");if(d.ok)renderMsgs();
-   if(d.ok)document.getElementById("text").value="";
+   status.textContent=d.ok?"留言已送出，謝謝！":"送出失敗："+(d.error||"請稍後再試");if(d.ok)renderMsgs();   if(d.ok)document.getElementById("text").value="";
   }catch(e){status.textContent="送出失敗，請稍後再試。";}
  }else{
   const list=JSON.parse(localStorage.getItem(KEY)||"[]");
@@ -179,6 +184,32 @@ fetch(document.getElementById("flow-img").dataset.b64).then(r=>r.text()).then(t=
  const url=URL.createObjectURL(new Blob([bytes],{type:"image/webp"}));
  document.getElementById("flow-img").src=url;document.getElementById("flow-link").href=url;
 });
+
+const DRUM_API="https://script.google.com/macros/s/AKfycbw32iHAZnGxTvBgF8bD0ims8FS68KUsYILdJL54-YscVFTCYem1Td9ZLdCqnV1_WEN_Dg/exec?api=1";
+let drumFiles=[];
+fetch(DRUM_API).then(r=>r.json()).then(d=>{
+ drumFiles=(Array.isArray(d)?d:[]).filter(f=>f.mimeType==="application/pdf");
+ document.getElementById("drum-status").textContent="共 "+drumFiles.length+" 筆鼓譜資料，輸入關鍵字搜尋";
+}).catch(()=>{document.getElementById("drum-status").textContent="鼓譜資料載入失敗，請稍後再試";});
+document.getElementById("drum-q").addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();const box=document.getElementById("drum-results");
+ if(!q){box.innerHTML="";return;}
+ const hits=drumFiles.filter(f=>(f.name+" "+f.folderName).toLowerCase().includes(q)).slice(0,50);
+ box.innerHTML=hits.length?hits.map(f=>'<a class="tile" href="'+f.webViewLink+'" target="_blank" rel="noopener" style="display:block;margin:8px 0"><b>'+f.name+'</b><span>'+f.folderName+'</span></a>').join(""):'<p class="note">找不到符合的鼓譜</p>';
+});
+
+const SONG_API="https://script.google.com/macros/s/AKfycbwp8QJ89gmcDdAEzylvcH4OaXoA-wYU70O5v0eD3dWGbrnn82g5YaCyUQDpcgoR4f9Zbw/exec?api=1";
+let songFiles=[];
+fetch(SONG_API).then(r=>r.json()).then(d=>{
+ songFiles=(Array.isArray(d)?d:[]).filter(f=>f.mimeType==="application/pdf");
+ document.querySelectorAll(".song-status").forEach(el=>el.textContent="共 "+songFiles.length+" 筆歌譜資料，輸入關鍵字搜尋");
+}).catch(()=>{document.querySelectorAll(".song-status").forEach(el=>el.textContent="歌譜資料載入失敗，請稍後再試");});
+document.querySelectorAll(".song-q").forEach(inp=>inp.addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();const box=document.getElementById(inp.dataset.box);
+ if(!q){box.innerHTML="";return;}
+ const hits=songFiles.filter(f=>(f.name+" "+(f.folderName||"")).toLowerCase().includes(q)).slice(0,50);
+ box.innerHTML=hits.length?hits.map(f=>'<a class="tile" href="'+f.webViewLink+'" target="_blank" rel="noopener" style="display:block;margin:8px 0"><b>'+f.name+'</b><span>'+(f.folderName||"")+'</span></a>').join(""):'<p class="note">找不到符合的歌譜</p>';
+}));
 </script>
 </body>
 </html>
