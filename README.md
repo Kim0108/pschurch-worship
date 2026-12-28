@@ -3,6 +3,9 @@
 由 Google Sites 移植的敬拜團資源網站，部署於 GitHub Pages：
 https://kim0108.github.io/pschurch-worship/
 
+原站：
+https://sites.google.com/view/pschurchgo/%E9%A6%96%E9%A0%81
+
 ## 功能
 
 - **歌譜快搜**（首頁＋歌譜頁）：原生搜尋介面，約 1,661 筆 PDF／圖片歌譜，輸入歌名、編號或關鍵字即時篩選，點選開啟 Drive 檔案。歌譜頁另有 18 個 Drive 分類資料夾與教會紙本譜索引。
