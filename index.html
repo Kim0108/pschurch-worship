@@ -185,6 +185,9 @@ fetch(document.getElementById("flow-img").dataset.b64).then(r=>r.text()).then(t=
  document.getElementById("flow-img").src=url;document.getElementById("flow-link").href=url;
 });
 
+
+const NORM_MAP={"祢":"你","衪":"他","祂":"他","裏":"裡","麼":"么","麽":"么","裏":"裡","著":"着","裡":"里","麼":"么"};
+function normSearch(t){return (t||"").toLowerCase().replace(/[祢衪祂裏麼麽著裡]/g,c=>NORM_MAP[c]||c).replace(/[\s\-_·・.,，。:：;；()（）\[\]【】'"“”‘’]/g,"");}
 const DRUM_API="https://script.google.com/macros/s/AKfycbwpIxtmx62GJIyGq7p4QyZfQ5xD4pfdkQJxn6Bu5NJYkOwK2vmmV3H4EBTmxopIms9lYQ/exec?api=1&type=drum";
 let drumFiles=[];
 fetch(DRUM_API).then(r=>r.json()).then(d=>{
@@ -192,9 +195,9 @@ fetch(DRUM_API).then(r=>r.json()).then(d=>{
  document.getElementById("drum-status").textContent="共 "+drumFiles.length+" 筆鼓譜資料，輸入關鍵字搜尋";
 }).catch(()=>{document.getElementById("drum-status").textContent="鼓譜資料載入失敗，請稍後再試";});
 document.getElementById("drum-q").addEventListener("input",e=>{
- const q=e.target.value.trim().toLowerCase();const box=document.getElementById("drum-results");
+ const q=normSearch(e.target.value.trim());const box=document.getElementById("drum-results");
  if(!q){box.innerHTML="";return;}
- const hits=drumFiles.filter(f=>(f.name+" "+f.folderName).toLowerCase().includes(q)).slice(0,50);
+ const hits=drumFiles.filter(f=>normSearch(f.name+" "+f.folderName).includes(q)).slice(0,50);
  box.innerHTML=hits.length?hits.map(f=>'<a class="tile" href="'+f.webViewLink+'" target="_blank" rel="noopener" style="display:block;margin:8px 0"><b>'+f.name+'</b><span>'+f.folderName+'</span></a>').join(""):'<p class="note">找不到符合的鼓譜</p>';
 });
 
@@ -205,9 +208,9 @@ fetch(SONG_API).then(r=>r.json()).then(d=>{
  document.querySelectorAll(".song-status").forEach(el=>el.textContent="共 "+songFiles.length+" 筆歌譜資料，輸入關鍵字搜尋");
 }).catch(()=>{document.querySelectorAll(".song-status").forEach(el=>el.textContent="歌譜資料載入失敗，請稍後再試");});
 document.querySelectorAll(".song-q").forEach(inp=>inp.addEventListener("input",e=>{
- const q=e.target.value.trim().toLowerCase();const box=document.getElementById(inp.dataset.box);
+ const q=normSearch(e.target.value.trim());const box=document.getElementById(inp.dataset.box);
  if(!q){box.innerHTML="";return;}
- const hits=songFiles.filter(f=>(f.name+" "+(f.folderName||"")).toLowerCase().includes(q)).slice(0,50);
+ const hits=songFiles.filter(f=>normSearch(f.name+" "+(f.folderName||"")).includes(q)).slice(0,50);
  box.innerHTML=hits.length?hits.map(f=>'<a class="tile" href="'+f.webViewLink+'" target="_blank" rel="noopener" style="display:block;margin:8px 0"><b>'+f.name+'</b><span>'+(f.folderName||"")+'</span></a>').join(""):'<p class="note">找不到符合的歌譜</p>';
 }));
 </script>

@@ -3,9 +3,6 @@
 由 Google Sites 移植的敬拜團資源網站，部署於 GitHub Pages：
 https://kim0108.github.io/pschurch-worship/
 
-原站：
-https://sites.google.com/view/pschurchgo/%E9%A6%96%E9%A0%81
-
 ## 功能
 
 - **歌譜快搜**（首頁＋歌譜頁）：原生搜尋介面，約 1,661 筆 PDF／圖片歌譜，輸入歌名、編號或關鍵字即時篩選，點選開啟 Drive 檔案。歌譜頁另有 18 個 Drive 分類資料夾與教會紙本譜索引。
@@ -44,7 +41,13 @@ GitHub Pages（index.html 靜態前端）
 ### 留言板
 - 留言寫入試算表「留言」工作表，狀態預設直接顯示；下架改「已隱藏」。
 
+### 版面調整
+- 使用 Muse「網站版面編輯器」空間拖拉排版，排好後由 Muse 讀取版面 JSON 產生 HTML 推上 GitHub。注意：搜尋區塊已改原生版，同步版面時勿覆蓋回舊 iframe。
+
 ### Apps Script 注意事項
-- 改程式後部署必須選「新版本」、存取權「任何人」，否則網站讀不到。
+- 改程式後部署必須選「新版本」、存取權「任何人」，否則網站讀不到（手機 iframe 曾因此 401）。
 - 更新清單等密碼不進 repo，留在 Google 端（Script Properties）。
-- 舊版歌譜/鼓譜搜尋 Apps Script 與索引 JSON 在此版已不使用，僅作備援。
+- 舊版歌譜/鼓譜搜尋 Apps Script 與索引 JSON 已退役，僅作備援。
+
+## 隱私說明
+本 repo 為 public，網站與連結為「有連結就能開啟」（與原 Google Sites 相同）。連結清單集中公開、可能被搜尋引擎索引；若需私人化，評估 Cloudflare Pages + Access 或綁定自有網域（網域只改網址，不改變公開程度）。
