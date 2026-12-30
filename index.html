@@ -188,6 +188,9 @@ fetch(document.getElementById("flow-img").dataset.b64).then(r=>r.text()).then(t=
 
 const NORM_MAP={"祢":"你","衪":"他","祂":"他","裏":"裡","麼":"么","麽":"么","裏":"裡","著":"着","裡":"里","麼":"么"};
 function normSearch(t){return (t||"").toLowerCase().replace(/[祢衪祂裏麼麽著裡]/g,c=>NORM_MAP[c]||c).replace(/[\s\-_·・.,，。:：;；()（）\[\]【】'"“”‘’]/g,"");}
+
+function lcsLen(a,b){const dp=Array(b.length+1).fill(0);for(let i=1;i<=a.length;i++){let prev=0;for(let j=1;j<=b.length;j++){const t=dp[j];dp[j]=a[i-1]===b[j-1]?prev+1:Math.max(dp[j],dp[j-1]);prev=t;}}return dp[b.length];}
+function fuzzyHits(files,q){return files.map(f=>({f,score:lcsLen(q,normSearch(f.name))/q.length})).filter(x=>x.score>=0.6).sort((a,b)=>b.score-a.score).slice(0,50).map(x=>x.f);}
 const DRUM_API="https://script.google.com/macros/s/AKfycbwpIxtmx62GJIyGq7p4QyZfQ5xD4pfdkQJxn6Bu5NJYkOwK2vmmV3H4EBTmxopIms9lYQ/exec?api=1&type=drum";
 let drumFiles=[];
 fetch(DRUM_API).then(r=>r.json()).then(d=>{
@@ -197,7 +200,7 @@ fetch(DRUM_API).then(r=>r.json()).then(d=>{
 document.getElementById("drum-q").addEventListener("input",e=>{
  const q=normSearch(e.target.value.trim());const box=document.getElementById("drum-results");
  if(!q){box.innerHTML="";return;}
- const hits=drumFiles.filter(f=>normSearch(f.name+" "+f.folderName).includes(q)).slice(0,50);
+ let hits=drumFiles.filter(f=>normSearch(f.name+" "+f.folderName).includes(q)).slice(0,50);if(!hits.length&&q.length>=3)hits=fuzzyHits(drumFiles,q);
  box.innerHTML=hits.length?hits.map(f=>'<a class="tile" href="'+f.webViewLink+'" target="_blank" rel="noopener" style="display:block;margin:8px 0"><b>'+f.name+'</b><span>'+f.folderName+'</span></a>').join(""):'<p class="note">找不到符合的鼓譜</p>';
 });
 
@@ -210,7 +213,7 @@ fetch(SONG_API).then(r=>r.json()).then(d=>{
 document.querySelectorAll(".song-q").forEach(inp=>inp.addEventListener("input",e=>{
  const q=normSearch(e.target.value.trim());const box=document.getElementById(inp.dataset.box);
  if(!q){box.innerHTML="";return;}
- const hits=songFiles.filter(f=>normSearch(f.name+" "+(f.folderName||"")).includes(q)).slice(0,50);
+ let hits=songFiles.filter(f=>normSearch(f.name+" "+(f.folderName||"")).includes(q)).slice(0,50);if(!hits.length&&q.length>=3)hits=fuzzyHits(songFiles,q);
  box.innerHTML=hits.length?hits.map(f=>'<a class="tile" href="'+f.webViewLink+'" target="_blank" rel="noopener" style="display:block;margin:8px 0"><b>'+f.name+'</b><span>'+(f.folderName||"")+'</span></a>').join(""):'<p class="note">找不到符合的歌譜</p>';
 }));
 </script>
