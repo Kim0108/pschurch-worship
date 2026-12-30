@@ -1,0 +1,11 @@
+{
+  "name": "PS Church 敬拜團資源中心",
+  "short_name": "敬拜團",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1e2a5a",
+  "theme_color": "#1e2a5a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
